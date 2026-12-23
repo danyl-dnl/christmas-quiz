@@ -24,6 +24,54 @@
     <section id="welcome-screen" class="screen active" aria-labelledby="welcome-hero-title">
       <!-- Red Editorial Hero Banner -->
       <div class="hero-banner">
+        <!-- Animated Santa & Sleigh Silhouette -->
+        <div class="santa-flight" aria-hidden="true">
+          <span class="sleigh-trail"></span>
+          <svg class="santa-sleigh-svg" viewBox="0 0 280 80" fill="none">
+            <!-- Reins -->
+            <path d="M98 44 Q145 36 184 40" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+            <path d="M98 46 Q175 44 226 38" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+
+            <!-- Sleigh -->
+            <g class="sleigh-group">
+              <!-- Runner -->
+              <path d="M18 66 H88 Q98 66 102 58 Q104 54 100 54 Q96 54 95 58 Q93 62 86 62 H24 Q14 62 12 56" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M34 55 V62 M72 55 V62" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Sleigh Body -->
+              <path d="M22 40 C22 54 30 57 44 57 H84 C93 57 98 51 99 42 L94 42 C92 48 87 50 78 50 H50 C39 50 34 45 31 35 C30 32 25 32 22 40 Z" fill="currentColor"/>
+              <!-- Gift Sack -->
+              <circle cx="42" cy="39" r="9" fill="currentColor"/>
+              <circle cx="52" cy="35" r="7" fill="currentColor"/>
+              <!-- Santa -->
+              <circle cx="67" cy="27" r="6" fill="currentColor"/>
+              <path d="M62 22 Q69 12 78 16 Q75 21 71 22 Z" fill="currentColor"/>
+              <circle cx="79" cy="17" r="2.2" fill="currentColor"/>
+              <path d="M58 50 C58 39 62 33 70 33 C77 33 82 39 83 50 Z" fill="currentColor"/>
+              <path d="M77 37 L92 38" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Back Reindeer -->
+            <g class="reindeer-group reindeer-1" transform="translate(152, 16)">
+              <ellipse cx="22" cy="27" rx="14" ry="7.5" fill="currentColor"/>
+              <path d="M31 24 L37 13 L44 13 L45 17 L39 19 L35 28 Z" fill="currentColor"/>
+              <path d="M37 13 L35 5 M36 8 L32 6 M39 12 L42 5 M40 8 L45 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M12 31 L6 43 M17 32 L14 45 M28 32 L34 43 M33 30 L42 39" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <circle cx="8" cy="24" r="2.2" fill="currentColor"/>
+            </g>
+
+            <!-- Lead Reindeer -->
+            <g class="reindeer-group reindeer-2" transform="translate(212, 12)">
+              <ellipse cx="22" cy="27" rx="14.5" ry="7.8" fill="currentColor"/>
+              <path d="M31 24 L37 12 L45 12 L46 16 L40 19 L36 28 Z" fill="currentColor"/>
+              <path d="M37 12 L34 4 M36 7 L31 5 M40 11 L43 4 M41 7 L46 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M12 31 L5 43 M17 32 L13 45 M28 32 L35 43 M33 30 L43 38" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+              <circle cx="8" cy="24" r="2.2" fill="currentColor"/>
+              <!-- Rudolph glowing nose -->
+              <circle class="rudolph-nose" cx="46.5" cy="14" r="2.4" fill="#ffe18a"/>
+            </g>
+          </svg>
+        </div>
+
         <!-- Subtle Pine Silhouette Backdrop -->
         <svg class="pine-silhouette pine-left" viewBox="0 0 320 420" fill="none" aria-hidden="true">
           <path d="M90 20 L40 120 H72 L26 215 H64 L14 320 H74 V420 H106 V320 H166 L116 215 H154 L108 120 H140 Z" fill="currentColor"/>
