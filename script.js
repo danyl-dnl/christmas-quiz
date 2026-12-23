@@ -269,36 +269,36 @@
   function getRank(percent) {
     if (percent === 100) {
       return {
-        rank: "Santa Claus Supreme",
-        title: "Pure Holiday Perfection!",
-        message: "Unbelievable! You nailed every single question. You're officially at the very top of the Nice List!"
+        rank: "Perfect Score",
+        title: "All Correct!",
+        message: "You got every single question right."
       };
     }
     if (percent >= 80) {
       return {
-        rank: "North Pole Master",
-        title: "Sparkling Performance!",
-        message: "You really know your Christmas traditions, carols, and classics. Hot cocoa is on the house!"
+        rank: "Great Score",
+        title: "Well Done!",
+        message: "You know your Christmas trivia really well."
       };
     }
     if (percent >= 60) {
       return {
-        rank: "Santa's Star Elf",
-        title: "Jolly Good Job!",
-        message: "Solid holiday knowledge! Review the missed questions below and try to beat your score."
+        rank: "Good Job",
+        title: "Nice Work!",
+        message: "Check the answers below to see what you missed."
       };
     }
     if (percent >= 40) {
       return {
-        rank: "Festive Explorer",
-        title: "Warming Up Nicely!",
-        message: "Plenty of Christmas cheer already. Give it another go and climb to the top of the sleigh!"
+        rank: "Not Bad",
+        title: "Decent Try",
+        message: "Give it another round and see if you can beat your score."
       };
     }
     return {
-      rank: "Cozy Beginner",
-      title: "Time for a Replay!",
-      message: "No worries — every elf starts somewhere! Check the answer breakdown and play again."
+      rank: "Keep Trying",
+      title: "Better Luck Next Time",
+      message: "Review the answers below and try again."
     };
   }
 
@@ -393,7 +393,7 @@
       if (q.fact) {
         const factBox = document.createElement("p");
         factBox.className = "review-fact";
-        factBox.textContent = `🎄 Fun fact: ${q.fact}`;
+        factBox.textContent = q.fact;
         item.appendChild(factBox);
       }
 

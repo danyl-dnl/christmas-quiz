@@ -39,7 +39,7 @@
         <header class="hero-nav">
           <div class="brand-logo">Santa's Quiz</div>
           <div class="hero-nav-right">
-            <span class="nav-pill-info">🎄 12 Holiday Questions</span>
+            <span class="nav-pill-info">12 Questions</span>
             <button id="sound-toggle" class="nav-icon-btn" type="button" aria-label="Toggle sound effects" title="Toggle sound">
               <span id="sound-icon" aria-hidden="true">🔔</span>
               <span id="sound-label" class="sr-only">Sound On</span>
@@ -49,31 +49,29 @@
 
         <!-- Hero Centerpiece -->
         <div class="hero-stage">
-          <p class="hero-eyebrow">New trivia challenge for</p>
+          <p class="hero-eyebrow">How well do you know</p>
           <h1 id="welcome-hero-title" class="hero-script-word">Christmas</h1>
 
           <!-- Realistic Decorated Spruce Tree -->
           <div class="hero-tree-wrap">
             <img
               src="assets/hero-tree.png"
-              alt="Realistic decorated Christmas spruce tree with gold ornaments and red bows"
+              alt="Decorated Christmas spruce tree with gold ornaments and red bows"
               class="hero-tree-img"
             />
           </div>
 
           <!-- Speech Bubble Call-to-Action (mirrors reference button) -->
           <button id="hero-start-btn" class="bubble-cta" type="button">
-            <span>Start Quiz Now</span>
-            <span class="bubble-icon" aria-hidden="true">🎄</span>
+            <span>Start Quiz</span>
           </button>
 
           <!-- Side Editorial Text -->
           <div class="hero-side-copy">
-            <h2 class="side-serif-title">Begin your festival with...</h2>
+            <h2 class="side-serif-title">12 quick questions</h2>
             <p>
-              A cozy, joyful Christmas trivia game filled with classics,
-              carols, movies, and winter traditions. Move freely between
-              questions and discover your holiday rank!
+              Movies, songs, and Christmas traditions. Move back and forth
+              between questions and see your score at the end.
             </p>
           </div>
 
@@ -128,7 +126,7 @@
       <div class="quiz-sheet">
         <div class="question-block">
           <h2 id="question-text" class="question-heading">Loading question...</h2>
-          <p class="question-subhint">Choose one answer below — you can change it anytime.</p>
+          <p class="question-subhint">Pick an answer below.</p>
         </div>
 
         <div id="options-container" class="options-grid" role="radiogroup" aria-labelledby="question-text"></div>
@@ -152,8 +150,7 @@
           </button>
 
           <button id="submit-btn" class="btn-red-pill btn-finish hidden" type="button">
-            <span>Finish &amp; See Score</span>
-            <span aria-hidden="true">🎁</span>
+            <span>See Score</span>
           </button>
         </div>
       </div>
@@ -178,10 +175,10 @@
         </header>
 
         <div class="result-banner-content">
-          <span id="result-rank" class="result-rank-pill">Santa's Star Elf</span>
-          <h2 id="result-title" class="result-script-title">Merry Results!</h2>
+          <span id="result-rank" class="result-rank-pill">Results</span>
+          <h2 id="result-title" class="result-script-title">Your Score</h2>
           <p id="result-message" class="result-banner-msg">
-            Great job spreading Christmas cheer!
+            Here's how you did.
           </p>
         </div>
       </div>
@@ -227,14 +224,14 @@
 
         <!-- Expandable Answer Review -->
         <div id="review-panel" class="review-panel hidden">
-          <h3 class="review-heading">Answer Breakdown &amp; Holiday Facts</h3>
+          <h3 class="review-heading">Answer Review</h3>
           <div id="review-list" class="review-list"></div>
         </div>
       </div>
     </section>
 
     <footer class="site-footer">
-      <p>Made with festive cheer &bull; Wishing you a Merry Christmas &amp; Happy New Year ❄️</p>
+      <p>Merry Christmas &amp; Happy New Year</p>
     </footer>
   </div>
 
