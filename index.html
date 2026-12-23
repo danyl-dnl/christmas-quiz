@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa's Quiz — Christmas Trivia Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Layered Realistic Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Celebratory Confetti Canvas (Results Screen) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-frame">
+    <!-- ============ WELCOME SCREEN ============ -->
+    <section id="welcome-screen" class="screen active" aria-labelledby="welcome-hero-title">
+      <!-- Red Editorial Hero Banner -->
+      <div class="hero-banner">
+        <!-- Subtle Pine Silhouette Backdrop -->
+        <svg class="pine-silhouette pine-left" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+          <path d="M90 20 L40 120 H72 L26 215 H64 L14 320 H74 V420 H106 V320 H166 L116 215 H154 L108 120 H140 Z" fill="currentColor"/>
+          <path d="M210 110 L175 180 H198 L165 255 H192 L156 340 H198 V420 H222 V340 H264 L228 255 H255 L222 180 H245 Z" fill="currentColor" opacity="0.68"/>
+          <path d="M35 200 L12 250 H28 L4 310 H24 V420 H46 V310 H66 L42 250 H58 Z" fill="currentColor" opacity="0.45"/>
+        </svg>
+        <svg class="pine-silhouette pine-right" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+          <path d="M230 10 L176 115 H210 L160 218 H202 L148 330 H212 V420 H248 V330 H312 L258 218 H300 L250 115 H284 Z" fill="currentColor"/>
+          <path d="M112 105 L78 178 H100 L68 258 H95 L60 345 H100 V420 H124 V345 H164 L129 258 H156 L124 178 H146 Z" fill="currentColor" opacity="0.65"/>
+        </svg>
+
+        <!-- Hero Top Bar -->
+        <header class="hero-nav">
+          <div class="brand-logo">Santa's Quiz</div>
+          <div class="hero-nav-right">
+            <span class="nav-pill-info">🎄 12 Holiday Questions</span>
+            <button id="sound-toggle" class="nav-icon-btn" type="button" aria-label="Toggle sound effects" title="Toggle sound">
+              <span id="sound-icon" aria-hidden="true">🔔</span>
+              <span id="sound-label" class="sr-only">Sound On</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Hero Centerpiece -->
+        <div class="hero-stage">
+          <p class="hero-eyebrow">New trivia challenge for</p>
+          <h1 id="welcome-hero-title" class="hero-script-word">Christmas</h1>
+
+          <!-- Realistic Decorated Spruce Tree -->
+          <div class="hero-tree-wrap">
+            <img
+              src="assets/hero-tree.png"
+              alt="Realistic decorated Christmas spruce tree with gold ornaments and red bows"
+              class="hero-tree-img"
+            />
+          </div>
+
+          <!-- Speech Bubble Call-to-Action (mirrors reference button) -->
+          <button id="hero-start-btn" class="bubble-cta" type="button">
+            <span>Start Quiz Now</span>
+            <span class="bubble-icon" aria-hidden="true">🎄</span>
+          </button>
+
+          <!-- Side Editorial Text -->
+          <div class="hero-side-copy">
+            <h2 class="side-serif-title">Begin your festival with...</h2>
+            <p>
+              A cozy, joyful Christmas trivia game filled with classics,
+              carols, movies, and winter traditions. Move freely between
+              questions and discover your holiday rank!
+            </p>
+          </div>
+
+          <!-- Decorative Side Arrows -->
+          <button id="hero-preview-prev" class="hero-arrow hero-arrow-left" type="button" disabled aria-hidden="true" tabindex="-1">
+            <span class="arrow-circle">←</span>
+            <span>Previous</span>
+          </button>
+          <button id="hero-start-arrow" class="hero-arrow hero-arrow-right" type="button" aria-label="Begin quiz">
+            <span>Start</span>
+            <span class="arrow-circle">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Crisp White Editorial Lower Section -->
+      <div class="editorial-section">
+        <div class="editorial-copy">
+          <span class="editorial-tag">Day 1 Task &bull; Festive Edition</span>
+          <h2 class="editorial-heading">Explore our range of festive trivia</h2>
+          <p class="editorial-text">
+            HO HO HO! The merriest time of year is here. Test your knowledge of
+            holiday traditions, classic Christmas movies, reindeer lore, and
+            beloved carols — select answers, hop back and forth anytime, and
+            uncover fun facts at the end!
+          </p>
+
+          <div class="editorial-features">
+            <span class="feature-chip">✓ 12 Multiple-Choice</span>
+            <span class="feature-chip">⇄ Free Navigation</span>
+            <span class="feature-chip">★ Instant Review</span>
+          </div>
+
+          <div class="editorial-actions">
+            <button id="start-btn" class="btn-red-pill" type="button">
+              Start The Quiz
+            </button>
+
+            <label class="shuffle-control" for="shuffle-toggle">
+              <input type="checkbox" id="shuffle-toggle" />
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span>Shuffle questions</span>
+            </label>
+          </div>
+
+          <p class="keyboard-hint">
+            Tip: Use keys <kbd>1</kbd>–<kbd>4</kbd> to select and <kbd>←</kbd> <kbd>→</kbd> to move between questions.
+          </p>
+        </div>
+
+        <div class="editorial-visual">
+          <div class="red-backdrop-card" aria-hidden="true">
+            <svg class="card-pine" viewBox="0 0 240 260" fill="none">
+              <path d="M180 20 L140 96 H166 L128 170 H160 L120 245 H168 V260 H192 V245 H240 L200 170 H232 L194 96 H220 Z" fill="currentColor"/>
+              <path d="M90 85 L62 140 H80 L54 195 H74 L48 250 H80 V260 H100 V250 H132 L106 195 H126 L100 140 H118 Z" fill="currentColor" opacity="0.55"/>
+            </svg>
+          </div>
+          <img
+            src="assets/gift-sack.png"
+            alt="Santa's red velvet sack overflowing with wrapped Christmas presents"
+            class="gift-sack-img"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ SCREEN ============ -->
+    <section id="quiz-screen" class="screen" aria-live="polite">
+      <!-- Compact Crimson Banner Header -->
+      <div class="quiz-banner">
+        <svg class="pine-silhouette pine-left" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+          <path d="M75 10 L32 92 H60 L20 170 H54 L10 260 H140 L96 170 H130 L90 92 H118 Z" fill="currentColor"/>
+        </svg>
+        <svg class="pine-silhouette pine-right" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+          <path d="M235 0 L185 95 H218 L170 185 H208 L160 260 H310 L262 185 H300 L252 95 H285 Z" fill="currentColor"/>
+        </svg>
+
+        <header class="hero-nav">
+          <button id="home-btn" class="brand-logo brand-logo-btn" type="button" title="Back to welcome">Santa's Quiz</button>
+          <div class="hero-nav-right">
+            <span id="category-badge" class="nav-pill-info">Traditions</span>
+            <button id="quiz-sound-toggle" class="nav-icon-btn" type="button" aria-label="Toggle sound effects" title="Toggle sound">
+              <span id="quiz-sound-icon" aria-hidden="true">🔔</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="quiz-banner-meta">
+          <div>
+            <span id="question-counter" class="quiz-counter-title">Question 1 of 12</span>
+            <span id="answered-counter" class="quiz-answered-sub">0 of 12 answered</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" id="progress-bar-container">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlapping Crisp White Quiz Sheet -->
+      <div class="quiz-sheet">
+        <div class="question-block">
+          <h2 id="question-text" class="question-heading">Loading question...</h2>
+          <p class="question-subhint">Choose one answer below — you can change it anytime.</p>
+        </div>
+
+        <div id="options-container" class="options-grid" role="radiogroup" aria-labelledby="question-text"></div>
+
+        <!-- Jump to Question Navigator -->
+        <div class="navigator-bar">
+          <span class="navigator-label">Jump to:</span>
+          <div id="question-dots" class="question-dots" role="navigation" aria-label="Question navigator"></div>
+        </div>
+
+        <!-- Bottom Action Row with Circular Arrows -->
+        <div class="quiz-footer">
+          <button id="prev-btn" class="nav-arrow-btn" type="button">
+            <span class="arrow-circle-dark">←</span>
+            <span>Previous</span>
+          </button>
+
+          <button id="next-btn" class="nav-arrow-btn nav-arrow-next" type="button">
+            <span>Next</span>
+            <span class="arrow-circle-red">→</span>
+          </button>
+
+          <button id="submit-btn" class="btn-red-pill btn-finish hidden" type="button">
+            <span>Finish &amp; See Score</span>
+            <span aria-hidden="true">🎁</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS SCREEN ============ -->
+    <section id="result-screen" class="screen" aria-labelledby="result-title">
+      <!-- Red Celebratory Banner -->
+      <div class="result-banner">
+        <svg class="pine-silhouette pine-left" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+          <path d="M85 15 L38 105 H68 L24 195 H60 L12 320 H158 L110 195 H146 L102 105 H132 Z" fill="currentColor"/>
+        </svg>
+        <svg class="pine-silhouette pine-right" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+          <path d="M235 15 L188 105 H218 L174 195 H210 L162 320 H308 L260 195 H296 L252 105 H282 Z" fill="currentColor"/>
+        </svg>
+
+        <header class="hero-nav">
+          <div class="brand-logo">Santa's Quiz</div>
+          <div class="hero-nav-right">
+            <span class="nav-pill-info">Final Results</span>
+          </div>
+        </header>
+
+        <div class="result-banner-content">
+          <span id="result-rank" class="result-rank-pill">Santa's Star Elf</span>
+          <h2 id="result-title" class="result-script-title">Merry Results!</h2>
+          <p id="result-message" class="result-banner-msg">
+            Great job spreading Christmas cheer!
+          </p>
+        </div>
+      </div>
+
+      <!-- Overlapping White Results Card -->
+      <div class="result-sheet">
+        <div class="score-showcase">
+          <div class="score-ring" id="score-ring">
+            <div class="score-ring-inner">
+              <span id="score-number" class="score-number">0</span>
+              <span id="score-total" class="score-total">out of 12</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card stat-correct">
+              <span id="stat-correct" class="stat-val">0</span>
+              <span class="stat-lbl">Correct</span>
+            </div>
+            <div class="stat-card stat-wrong">
+              <span id="stat-wrong" class="stat-val">0</span>
+              <span class="stat-lbl">Incorrect</span>
+            </div>
+            <div class="stat-card stat-skipped">
+              <span id="stat-skipped" class="stat-val">0</span>
+              <span class="stat-lbl">Skipped</span>
+            </div>
+            <div class="stat-card stat-percent">
+              <span id="stat-percent" class="stat-val">0%</span>
+              <span class="stat-lbl">Accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="play-again-btn" class="btn-red-pill" type="button">
+            ↺ Play Again
+          </button>
+          <button id="review-toggle-btn" class="btn-white-pill" type="button" aria-expanded="false" aria-controls="review-panel">
+            <span id="review-toggle-label">Review Answers</span>
+          </button>
+        </div>
+
+        <!-- Expandable Answer Review -->
+        <div id="review-panel" class="review-panel hidden">
+          <h3 class="review-heading">Answer Breakdown &amp; Holiday Facts</h3>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made with festive cheer &bull; Wishing you a Merry Christmas &amp; Happy New Year ❄️</p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
