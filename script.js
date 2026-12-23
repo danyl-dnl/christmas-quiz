@@ -402,7 +402,7 @@
   }
 
   // ============ EVENT LISTENERS ============
-  startBtn.addEventListener("click", startQuiz);
+  if (startBtn) startBtn.addEventListener("click", startQuiz);
   if (heroStartBtn) heroStartBtn.addEventListener("click", startQuiz);
   if (heroStartArrow) heroStartArrow.addEventListener("click", startQuiz);
   if (homeBtn) {
